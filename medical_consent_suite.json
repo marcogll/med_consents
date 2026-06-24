@@ -1,0 +1,778 @@
+{
+  "suite_version": "1.0.0",
+  "description": "Medical consent suite for dental practices - automated, paperless",
+  "forms": {
+    "intake_general": {
+      "form_id": "intake_general",
+      "name": "Intake General & Medical History",
+      "type": "initial",
+      "required": true,
+      "sections": [
+        {
+          "section": "patient_info",
+          "fields": [
+            {
+              "id": "patient_name",
+              "label": "Nombre Completo",
+              "type": "text",
+              "required": true,
+              "validation": "text"
+            },
+            {
+              "id": "patient_email",
+              "label": "Correo Electrónico",
+              "type": "email",
+              "required": true,
+              "validation": "email"
+            },
+            {
+              "id": "patient_phone",
+              "label": "Teléfono",
+              "type": "tel",
+              "required": true,
+              "validation": "phone"
+            },
+            {
+              "id": "patient_dob",
+              "label": "Fecha de Nacimiento",
+              "type": "date",
+              "required": true,
+              "validation": "date"
+            },
+            {
+              "id": "patient_id_type",
+              "label": "Tipo de Identificación",
+              "type": "select",
+              "required": true,
+              "options": ["INE", "Pasaporte", "Cédula", "Otro"]
+            },
+            {
+              "id": "patient_id_number",
+              "label": "Número de Identificación",
+              "type": "text",
+              "required": true,
+              "validation": "text"
+            }
+          ]
+        },
+        {
+          "section": "medical_history",
+          "fields": [
+            {
+              "id": "has_allergies",
+              "label": "¿Tiene alergias a medicamentos?",
+              "type": "radio",
+              "required": true,
+              "options": ["Sí", "No", "No sé"],
+              "conditional": {
+                "show_if": "Sí",
+                "show_field": "allergies_details"
+              }
+            },
+            {
+              "id": "allergies_details",
+              "label": "Especifique alergias",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "Ej: Penicilina, Ibuprofeno, Látex..."
+            },
+            {
+              "id": "has_conditions",
+              "label": "¿Padece alguna condición médica crónica?",
+              "type": "radio",
+              "required": true,
+              "options": ["Sí", "No"],
+              "conditional": {
+                "show_if": "Sí",
+                "show_field": "conditions_list"
+              }
+            },
+            {
+              "id": "conditions_list",
+              "label": "Condiciones médicas",
+              "type": "checkbox",
+              "required": false,
+              "options": [
+                "Diabetes",
+                "Hipertensión",
+                "Enfermedad cardíaca",
+                "VIH/SIDA",
+                "Hemofilia",
+                "Osteoporosis",
+                "Tiroides",
+                "Otras"
+              ]
+            },
+            {
+              "id": "conditions_details",
+              "label": "Detalles de condiciones",
+              "type": "textarea",
+              "required": false
+            },
+            {
+              "id": "current_medications",
+              "label": "¿Está tomando algún medicamento?",
+              "type": "radio",
+              "required": true,
+              "options": ["Sí", "No"],
+              "conditional": {
+                "show_if": "Sí",
+                "show_field": "medications_list"
+              }
+            },
+            {
+              "id": "medications_list",
+              "label": "Medicamentos actuales",
+              "type": "textarea",
+              "required": false,
+              "placeholder": "Nombre del medicamento, dosis, frecuencia..."
+            },
+            {
+              "id": "is_pregnant",
+              "label": "¿Está embarazada?",
+              "type": "radio",
+              "required": true,
+              "options": ["Sí", "No", "N/A"],
+              "conditional": {
+                "show_if": "Sí",
+                "show_field": "pregnancy_weeks"
+              }
+            },
+            {
+              "id": "pregnancy_weeks",
+              "label": "Semanas de embarazo",
+              "type": "number",
+              "required": false
+            },
+            {
+              "id": "last_dental_visit",
+              "label": "¿Cuándo fue su última visita dental?",
+              "type": "date",
+              "required": true
+            }
+          ]
+        }
+      ]
+    },
+    "consent_cleaning": {
+      "form_id": "consent_cleaning",
+      "name": "Consentimiento Informado - Limpieza Dental",
+      "type": "procedure",
+      "required": true,
+      "sections": [
+        {
+          "section": "procedure_info",
+          "fields": [
+            {
+              "id": "procedure_type",
+              "label": "Tipo de Limpieza",
+              "type": "select",
+              "required": true,
+              "options": [
+                "Profilaxis Estándar",
+                "Limpieza Periodontal Profunda",
+                "Ultrasonido"
+              ]
+            },
+            {
+              "id": "procedure_date",
+              "label": "Fecha Propuesta de Procedimiento",
+              "type": "date",
+              "required": true
+            }
+          ]
+        },
+        {
+          "section": "risks_benefits",
+          "fields": [
+            {
+              "id": "understand_procedure",
+              "label": "Entiendo en qué consiste la limpieza dental",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "benefits_explained",
+              "label": "Se me explicaron los beneficios: prevención de enfermedades, mejor higiene oral, detección temprana de problemas",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "risks_acknowledged",
+              "label": "Reconozco los riesgos potenciales: sensibilidad temporal, irritación gingival leve, incomodidad durante el procedimiento",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "complications_discussed",
+              "label": "Se discutieron posibles complicaciones y cómo se manejarían",
+              "type": "checkbox",
+              "required": true
+            }
+          ]
+        },
+        {
+          "section": "consent_decision",
+          "fields": [
+            {
+              "id": "consent_given",
+              "label": "Doy consentimiento informado para este procedimiento",
+              "type": "radio",
+              "required": true,
+              "options": ["Sí, acepto", "No, rechazo"],
+              "conditional": {
+                "show_if": "No, rechazo",
+                "show_field": "rejection_reason"
+              }
+            },
+            {
+              "id": "rejection_reason",
+              "label": "Razón de rechazo",
+              "type": "textarea",
+              "required": false
+            },
+            {
+              "id": "questions_answered",
+              "label": "Se resolvieron todas mis preguntas",
+              "type": "checkbox",
+              "required": false
+            }
+          ]
+        }
+      ]
+    },
+    "consent_extraction": {
+      "form_id": "consent_extraction",
+      "name": "Consentimiento Informado - Extracción Dental",
+      "type": "procedure",
+      "required": true,
+      "sections": [
+        {
+          "section": "procedure_info",
+          "fields": [
+            {
+              "id": "extraction_reason",
+              "label": "Razón de la extracción",
+              "type": "select",
+              "required": true,
+              "options": [
+                "Caries no salvable",
+                "Enfermedad periodontal",
+                "Trauma/Fractura",
+                "Infección/Absceso",
+                "Impacción",
+                "Mala posición",
+                "Apiñamiento",
+                "Extracción ortodóntica"
+              ]
+            },
+            {
+              "id": "tooth_number",
+              "label": "Número de diente a extraer (usar nomenclatura FDI)",
+              "type": "text",
+              "required": true,
+              "placeholder": "Ej: 18, 46, 11"
+            },
+            {
+              "id": "extraction_type",
+              "label": "Tipo de extracción",
+              "type": "select",
+              "required": true,
+              "options": [
+                "Extracción simple",
+                "Extracción quirúrgica",
+                "Extracción múltiple"
+              ]
+            }
+          ]
+        },
+        {
+          "section": "risks_benefits",
+          "fields": [
+            {
+              "id": "understand_procedure",
+              "label": "Entiendo que se extirpará la pieza dental",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "anesthesia_explained",
+              "label": "Se me explicó el uso de anestesia local y sus efectos",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "pain_relief",
+              "label": "Sé que puedo experimentar adormecimiento temporal después del procedimiento",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "risks_acknowledged",
+              "label": "Reconozco los riesgos: hemorragia prolongada, infección, alveolitis seca, daño a nervios adyacentes, hinchazón",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "alternatives_discussed",
+              "label": "Se discutieron alternativas (tratamiento de conducto, restauración) antes de decidir extracción",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "replacement_options",
+              "label": "Se discutieron opciones para reemplazar el diente (implante, puente, prótesis)",
+              "type": "checkbox",
+              "required": true
+            }
+          ]
+        },
+        {
+          "section": "post_care",
+          "fields": [
+            {
+              "id": "post_care_understood",
+              "label": "Entiendo las instrucciones de cuidado post-operatorio",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "complications_awareness",
+              "label": "Sé cuáles son los síntomas de complicación y cuándo contactar al odontólogo",
+              "type": "checkbox",
+              "required": true
+            }
+          ]
+        },
+        {
+          "section": "consent_decision",
+          "fields": [
+            {
+              "id": "consent_given",
+              "label": "Doy consentimiento informado para este procedimiento",
+              "type": "radio",
+              "required": true,
+              "options": ["Sí, acepto", "No, rechazo"]
+            }
+          ]
+        }
+      ]
+    },
+    "consent_filling": {
+      "form_id": "consent_filling",
+      "name": "Consentimiento Informado - Empaste/Restauración",
+      "type": "procedure",
+      "required": true,
+      "sections": [
+        {
+          "section": "procedure_info",
+          "fields": [
+            {
+              "id": "restoration_type",
+              "label": "Tipo de restauración",
+              "type": "select",
+              "required": true,
+              "options": [
+                "Resina compuesta",
+                "Amalgama",
+                "Ionómero de vidrio",
+                "Corona",
+                "Inlay/Onlay"
+              ]
+            },
+            {
+              "id": "tooth_number",
+              "label": "Número de diente",
+              "type": "text",
+              "required": true
+            },
+            {
+              "id": "material_preference",
+              "label": "Material preferido",
+              "type": "radio",
+              "required": true,
+              "options": ["Resina (estética)", "Amalgama (durabilidad)", "Según recomendación"],
+              "conditional": {
+                "show_if": "Resina (estética)",
+                "show_field": "material_details_resin"
+              }
+            },
+            {
+              "id": "material_details_resin",
+              "label": "Entiendo que la resina puede requerir retoque cada 5-10 años",
+              "type": "checkbox",
+              "required": false
+            }
+          ]
+        },
+        {
+          "section": "risks_benefits",
+          "fields": [
+            {
+              "id": "understand_procedure",
+              "label": "Entiendo que se removerá la caries y se restaurará el diente",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "anesthesia_explained",
+              "label": "Se me explicó que se usará anestesia local si es necesario",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "benefits_understood",
+              "label": "Entiendo los beneficios: restauración funcional, prevención de progresión",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "risks_acknowledged",
+              "label": "Reconozco los riesgos: sensibilidad post-operatoria, descoloración a largo plazo, falla de restauración",
+              "type": "checkbox",
+              "required": true
+            }
+          ]
+        },
+        {
+          "section": "consent_decision",
+          "fields": [
+            {
+              "id": "consent_given",
+              "label": "Doy consentimiento informado para este procedimiento",
+              "type": "radio",
+              "required": true,
+              "options": ["Sí, acepto", "No, rechazo"]
+            }
+          ]
+        }
+      ]
+    },
+    "consent_whitening": {
+      "form_id": "consent_whitening",
+      "name": "Consentimiento Informado - Blanqueamiento Dental",
+      "type": "procedure",
+      "required": true,
+      "sections": [
+        {
+          "section": "procedure_info",
+          "fields": [
+            {
+              "id": "whitening_type",
+              "label": "Tipo de blanqueamiento",
+              "type": "select",
+              "required": true,
+              "options": [
+                "Blanqueamiento en consultorio",
+                "Blanqueamiento casero supervisado",
+                "Sistema combinado"
+              ]
+            },
+            {
+              "id": "expected_results",
+              "label": "¿Comprende que los resultados pueden variar según pigmentación natural?",
+              "type": "checkbox",
+              "required": true
+            }
+          ]
+        },
+        {
+          "section": "risks_benefits",
+          "fields": [
+            {
+              "id": "benefits_understood",
+              "label": "Busco mejorar la estética dental",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "sensitivity_risk",
+              "label": "Entiendo que puedo experimentar sensibilidad dentaria temporal",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "existing_work_aware",
+              "label": "Sé que restauraciones existentes (empastes, coronas) no blanquean",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "results_impermanent",
+              "label": "Sé que los resultados no son permanentes y requieren mantenimiento",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "gum_irritation_possible",
+              "label": "Reconozco que puede haber irritación gingival leve",
+              "type": "checkbox",
+              "required": true
+            }
+          ]
+        },
+        {
+          "section": "consent_decision",
+          "fields": [
+            {
+              "id": "consent_given",
+              "label": "Doy consentimiento informado para este procedimiento",
+              "type": "radio",
+              "required": true,
+              "options": ["Sí, acepto", "No, rechazo"]
+            }
+          ]
+        }
+      ]
+    },
+    "consent_implant": {
+      "form_id": "consent_implant",
+      "name": "Consentimiento Informado - Implante Dental",
+      "type": "procedure_complex",
+      "required": true,
+      "sections": [
+        {
+          "section": "procedure_info",
+          "fields": [
+            {
+              "id": "implant_location",
+              "label": "Ubicación del implante",
+              "type": "text",
+              "required": true,
+              "placeholder": "Ej: posición 16"
+            },
+            {
+              "id": "implant_scope",
+              "label": "Alcance del tratamiento",
+              "type": "checkbox",
+              "required": true,
+              "options": [
+                "Colocación de implante",
+                "Injerto óseo",
+                "Aumento de tejido blando",
+                "Carga inmediata"
+              ]
+            },
+            {
+              "id": "treatment_phases",
+              "label": "Entiendo que será un tratamiento de múltiples fases",
+              "type": "checkbox",
+              "required": true
+            }
+          ]
+        },
+        {
+          "section": "risks_benefits",
+          "fields": [
+            {
+              "id": "understand_procedure",
+              "label": "Entiendo que se colocará un implante de titanio en el hueso",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "anesthesia_explained",
+              "label": "Se me explicó el tipo de anestesia y posibles efectos",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "osseointegration",
+              "label": "Entiendo que requiere 3-6 meses de integración ósea",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "success_rate",
+              "label": "Se me informó sobre la tasa de éxito (~95-98%) y factores que la afectan",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "risks_acknowledged",
+              "label": "Reconozco los riesgos: falla de integración, infección, daño a estructuras adyacentes, dolor, hinchazón",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "long_term_care",
+              "label": "Entiendo que requiere mantenimiento profesional de por vida",
+              "type": "checkbox",
+              "required": true
+            },
+            {
+              "id": "cost_discussed",
+              "label": "Se discutieron costos y que generalmente no está cubierto por seguros",
+              "type": "checkbox",
+              "required": true
+            }
+          ]
+        },
+        {
+          "section": "medical_fitness",
+          "fields": [
+            {
+              "id": "smoker_status",
+              "label": "¿Fuma?",
+              "type": "radio",
+              "required": true,
+              "options": ["No", "Ocasionalmente", "Diariamente"],
+              "conditional": {
+                "show_if": ["Ocasionalmente", "Diariamente"],
+                "show_field": "smoking_acknowledged"
+              }
+            },
+            {
+              "id": "smoking_acknowledged",
+              "label": "Entiendo que fumar reduce significativamente el éxito del implante",
+              "type": "checkbox",
+              "required": false
+            },
+            {
+              "id": "bone_quality_discussed",
+              "label": "Se evaluó mi calidad y cantidad de hueso",
+              "type": "checkbox",
+              "required": true
+            }
+          ]
+        },
+        {
+          "section": "consent_decision",
+          "fields": [
+            {
+              "id": "consent_given",
+              "label": "Doy consentimiento informado para este procedimiento",
+              "type": "radio",
+              "required": true,
+              "options": ["Sí, acepto", "No, rechazo"]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "webhook_payload_structure": {
+    "description": "Standard webhook payload estructura para enviar a n8n/servidor",
+    "example_payload": {
+      "event": "consent_submission",
+      "timestamp": "2024-06-24T14:30:00Z",
+      "patient": {
+        "id": "PAT-20240624-001",
+        "name": "string",
+        "email": "string",
+        "phone": "string",
+        "date_of_birth": "YYYY-MM-DD",
+        "identification": {
+          "type": "string",
+          "number": "string"
+        }
+      },
+      "consent": {
+        "form_id": "string",
+        "form_name": "string",
+        "form_type": "string (initial|procedure|procedure_complex)",
+        "submitted_at": "ISO-8601",
+        "consent_given": "boolean"
+      },
+      "responses": {
+        "description": "Respuestas estructuradas por sección",
+        "format": "object<section_id, object<field_id, value>>"
+      },
+      "medical_history": {
+        "allergies": ["array"],
+        "conditions": ["array"],
+        "medications": ["array"],
+        "pregnancy": "boolean"
+      },
+      "metadata": {
+        "ip_address": "string",
+        "user_agent": "string",
+        "device": "web|mobile|tablet",
+        "completion_time_seconds": "number"
+      },
+      "document_generation": {
+        "should_generate_pdf": "boolean",
+        "pdf_format": "A4|Letter",
+        "include_signature": "boolean",
+        "signature_method": "digital|printed"
+      }
+    },
+    "database_schema": {
+      "collections": {
+        "consents": {
+          "id": "UUID",
+          "patient_id": "UUID",
+          "form_id": "string",
+          "form_type": "string",
+          "responses": "JSON",
+          "consent_given": "boolean",
+          "rejection_reason": "string|null",
+          "submitted_at": "timestamp",
+          "expires_at": "timestamp|null",
+          "status": "enum(draft|submitted|signed|expired|revoked)",
+          "pdf_url": "string|null",
+          "created_at": "timestamp",
+          "updated_at": "timestamp"
+        },
+        "patients": {
+          "id": "UUID",
+          "name": "string",
+          "email": "string",
+          "phone": "string",
+          "date_of_birth": "date",
+          "identification_type": "string",
+          "identification_number": "string",
+          "allergies": "JSON array",
+          "medical_conditions": "JSON array",
+          "current_medications": "JSON array",
+          "is_pregnant": "boolean|null",
+          "pregnancy_weeks": "integer|null",
+          "created_at": "timestamp",
+          "updated_at": "timestamp"
+        }
+      }
+    }
+  },
+  "n8n_webhook_integration": {
+    "description": "Estructura para integrar con n8n workflow",
+    "webhook_node_output": {
+      "body": "contiene todo el payload anterior",
+      "headers": {
+        "content-type": "application/json",
+        "x-form-id": "string",
+        "x-patient-id": "string"
+      },
+      "query": {}
+    },
+    "suggested_n8n_nodes": [
+      {
+        "node": "HTTP Request",
+        "purpose": "Procesar payload inicial y validar datos"
+      },
+      {
+        "node": "Code",
+        "purpose": "Lógica condicional para enrutamiento según form_type y responses"
+      },
+      {
+        "node": "Database",
+        "purpose": "Almacenar en consents y patients collections"
+      },
+      {
+        "node": "Gotenberg/HTTP Request",
+        "purpose": "Generar PDF del consentimiento firmado"
+      },
+      {
+        "node": "Google Drive",
+        "purpose": "Guardar PDF en carpeta del paciente"
+      },
+      {
+        "node": "Gmail",
+        "purpose": "Enviar copia firmada a paciente y archivo en práctica"
+      },
+      {
+        "node": "Telegram",
+        "purpose": "Notificación al dentista de nuevo consentimiento"
+      }
+    ]
+  }
+}

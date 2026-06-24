@@ -1,0 +1,372 @@
+{
+  "example_webhooks": {
+    "intake_submission": {
+      "description": "Ejemplo: paciente completa intake general",
+      "method": "POST",
+      "endpoint": "/webhooks/medical-consent/intake",
+      "payload": {
+        "event": "consent_submission",
+        "timestamp": "2024-06-24T14:30:00Z",
+        "patient": {
+          "id": "PAT-2024-06-24-001",
+          "name": "María González López",
+          "email": "maria.gonzalez@email.com",
+          "phone": "+52-8441234567",
+          "date_of_birth": "1985-03-15",
+          "identification": {
+            "type": "INE",
+            "number": "123456789ABC"
+          }
+        },
+        "consent": {
+          "form_id": "intake_general",
+          "form_name": "Intake General & Medical History",
+          "form_type": "initial",
+          "submitted_at": "2024-06-24T14:30:00Z",
+          "consent_given": true
+        },
+        "responses": {
+          "patient_info": {
+            "patient_name": "María González López",
+            "patient_email": "maria.gonzalez@email.com",
+            "patient_phone": "+52-8441234567",
+            "patient_dob": "1985-03-15",
+            "patient_id_type": "INE",
+            "patient_id_number": "123456789ABC"
+          },
+          "medical_history": {
+            "has_allergies": "Sí",
+            "allergies_details": "Penicilina - causa rash; Latex - causa picazón",
+            "has_conditions": "Sí",
+            "conditions_list": ["Diabetes", "Hipertensión"],
+            "conditions_details": "Diabetes tipo 2 controlada con metformina, Hipertensión controlada con lisinopril",
+            "current_medications": "Sí",
+            "medications_list": "Metformina 500mg x2 diario, Lisinopril 10mg diario",
+            "is_pregnant": "No",
+            "last_dental_visit": "2023-12-10"
+          }
+        },
+        "medical_history_summary": {
+          "allergies": ["Penicilina", "Látex"],
+          "conditions": ["Diabetes Tipo 2", "Hipertensión"],
+          "medications": ["Metformina 500mg x2", "Lisinopril 10mg"],
+          "pregnancy": false,
+          "risk_flags": ["diabetic", "cardiovascular"]
+        },
+        "metadata": {
+          "ip_address": "192.168.1.100",
+          "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+          "device": "web",
+          "completion_time_seconds": 480
+        },
+        "document_generation": {
+          "should_generate_pdf": true,
+          "pdf_format": "A4",
+          "include_signature": false,
+          "signature_method": "digital"
+        }
+      }
+    },
+    "procedure_consent_cleaning": {
+      "description": "Ejemplo: consentimiento para limpieza dental",
+      "method": "POST",
+      "endpoint": "/webhooks/medical-consent/procedure",
+      "payload": {
+        "event": "consent_submission",
+        "timestamp": "2024-06-24T15:00:00Z",
+        "patient": {
+          "id": "PAT-2024-06-24-001",
+          "name": "María González López",
+          "email": "maria.gonzalez@email.com"
+        },
+        "consent": {
+          "form_id": "consent_cleaning",
+          "form_name": "Consentimiento Informado - Limpieza Dental",
+          "form_type": "procedure",
+          "submitted_at": "2024-06-24T15:00:00Z",
+          "consent_given": true
+        },
+        "responses": {
+          "procedure_info": {
+            "procedure_type": "Profilaxis Estándar",
+            "procedure_date": "2024-07-01"
+          },
+          "risks_benefits": {
+            "understand_procedure": true,
+            "benefits_explained": true,
+            "risks_acknowledged": true,
+            "complications_discussed": true
+          },
+          "consent_decision": {
+            "consent_given": "Sí, acepto",
+            "questions_answered": true
+          }
+        },
+        "procedure_details": {
+          "type": "cleaning",
+          "subtype": "prophylaxis_standard",
+          "scheduled_date": "2024-07-01",
+          "dentist_id": "DEN-001"
+        },
+        "metadata": {
+          "ip_address": "192.168.1.100",
+          "device": "web",
+          "completion_time_seconds": 240
+        },
+        "document_generation": {
+          "should_generate_pdf": true,
+          "pdf_format": "A4",
+          "include_signature": true,
+          "signature_method": "digital",
+          "output_format": "html_for_gotenberg"
+        }
+      }
+    },
+    "procedure_consent_extraction": {
+      "description": "Ejemplo: consentimiento para extracción",
+      "method": "POST",
+      "endpoint": "/webhooks/medical-consent/procedure",
+      "payload": {
+        "event": "consent_submission",
+        "timestamp": "2024-06-24T15:30:00Z",
+        "patient": {
+          "id": "PAT-2024-06-24-002",
+          "name": "Carlos Mendez Torres",
+          "email": "carlos.mendez@email.com"
+        },
+        "consent": {
+          "form_id": "consent_extraction",
+          "form_name": "Consentimiento Informado - Extracción Dental",
+          "form_type": "procedure",
+          "submitted_at": "2024-06-24T15:30:00Z",
+          "consent_given": true
+        },
+        "responses": {
+          "procedure_info": {
+            "extraction_reason": "Caries no salvable",
+            "tooth_number": "46",
+            "extraction_type": "Extracción simple"
+          },
+          "risks_benefits": {
+            "understand_procedure": true,
+            "anesthesia_explained": true,
+            "pain_relief": true,
+            "risks_acknowledged": true,
+            "alternatives_discussed": true,
+            "replacement_options": true
+          },
+          "post_care": {
+            "post_care_understood": true,
+            "complications_awareness": true
+          },
+          "consent_decision": {
+            "consent_given": "Sí, acepto"
+          }
+        },
+        "procedure_details": {
+          "type": "extraction",
+          "tooth_fdi_number": "46",
+          "extraction_reason": "caries",
+          "extraction_type": "simple",
+          "requires_anesthesia": true,
+          "risk_assessment": "standard"
+        },
+        "metadata": {
+          "ip_address": "192.168.1.101",
+          "device": "mobile",
+          "completion_time_seconds": 600
+        },
+        "document_generation": {
+          "should_generate_pdf": true,
+          "pdf_format": "A4",
+          "include_signature": true,
+          "signature_method": "digital"
+        }
+      }
+    },
+    "procedure_consent_implant_rejection": {
+      "description": "Ejemplo: rechazo de consentimiento para implante",
+      "method": "POST",
+      "endpoint": "/webhooks/medical-consent/procedure",
+      "payload": {
+        "event": "consent_rejection",
+        "timestamp": "2024-06-24T16:00:00Z",
+        "patient": {
+          "id": "PAT-2024-06-24-003",
+          "name": "Ana López García",
+          "email": "ana.lopez@email.com"
+        },
+        "consent": {
+          "form_id": "consent_implant",
+          "form_name": "Consentimiento Informado - Implante Dental",
+          "form_type": "procedure_complex",
+          "submitted_at": "2024-06-24T16:00:00Z",
+          "consent_given": false
+        },
+        "responses": {
+          "consent_decision": {
+            "consent_given": "No, rechazo",
+            "rejection_reason": "Prefiero esperar a tener mejores condiciones económicas, el costo es muy alto"
+          }
+        },
+        "rejection_details": {
+          "reason_code": "financial",
+          "reason_text": "Prefiero esperar a tener mejores condiciones económicas, el costo es muy alto",
+          "requires_followup": true
+        },
+        "metadata": {
+          "ip_address": "192.168.1.102",
+          "device": "web",
+          "completion_time_seconds": 720
+        },
+        "document_generation": {
+          "should_generate_pdf": false
+        }
+      }
+    }
+  },
+  "validation_rules": {
+    "patient_data": {
+      "name": {
+        "required": true,
+        "type": "string",
+        "min_length": 3,
+        "max_length": 100,
+        "pattern": "^[a-zA-ZáéíóúÁÉÍÓÚñÑ\\s]+$"
+      },
+      "email": {
+        "required": true,
+        "type": "email",
+        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+      },
+      "phone": {
+        "required": true,
+        "type": "string",
+        "min_length": 10,
+        "pattern": "^\\+?[0-9]{10,15}$"
+      },
+      "date_of_birth": {
+        "required": true,
+        "type": "date",
+        "format": "YYYY-MM-DD",
+        "min_age": 0,
+        "max_age": 120
+      },
+      "identification_type": {
+        "required": true,
+        "enum": ["INE", "Pasaporte", "Cédula", "Otro"]
+      },
+      "identification_number": {
+        "required": true,
+        "type": "string",
+        "min_length": 5,
+        "max_length": 20
+      }
+    },
+    "medical_history": {
+      "allergies": {
+        "type": "array",
+        "items": "string",
+        "max_items": 20
+      },
+      "conditions": {
+        "type": "array",
+        "items": "string",
+        "max_items": 20
+      },
+      "medications": {
+        "type": "array",
+        "items": "string",
+        "max_items": 50
+      }
+    },
+    "risk_assessment_logic": {
+      "high_risk_indicators": [
+        {
+          "indicator": "diabetes",
+          "risk_level": "high",
+          "affects_procedures": ["extraction", "implant"],
+          "requires_approval": true
+        },
+        {
+          "indicator": "cardiovascular_disease",
+          "risk_level": "high",
+          "affects_procedures": ["extraction", "implant"],
+          "requires_approval": true,
+          "additional_documentation": "medical_clearance"
+        },
+        {
+          "indicator": "smoking",
+          "risk_level": "high",
+          "affects_procedures": ["implant"],
+          "success_rate_reduction": 0.25
+        },
+        {
+          "indicator": "pregnancy",
+          "risk_level": "high",
+          "affects_procedures": ["extraction", "radiography"],
+          "trimester_restrictions": {
+            "first": "elective_only",
+            "second": "all_except_emergency",
+            "third": "emergency_only"
+          }
+        },
+        {
+          "indicator": "latex_allergy",
+          "risk_level": "critical",
+          "requires_special_gloves": true,
+          "requires_special_equipment": true
+        }
+      ]
+    }
+  },
+  "n8n_code_examples": {
+    "validate_payload": {
+      "description": "Validar payload en n8n Code node",
+      "code": "const requiredFields = ['patient.name', 'patient.email', 'consent.form_id', 'responses'];\nconst errors = [];\n\nfor (const field of requiredFields) {\n  const keys = field.split('.');\n  let value = $input.first().json;\n  \n  for (const key of keys) {\n    value = value[key];\n    if (!value) {\n      errors.push(`Missing required field: ${field}`);\n      break;\n    }\n  }\n}\n\nif (errors.length > 0) {\n  throw new Error(errors.join(', '));\n}\n\nreturn { valid: true, payload: $input.first().json };"
+    },
+    "assess_risk_level": {
+      "description": "Evaluar nivel de riesgo médico",
+      "code": "const medicalHistory = $input.first().json.medical_history_summary;\nlet riskLevel = 'low';\nlet riskFactors = [];\n\nif (medicalHistory.conditions) {\n  const highRiskConditions = ['Diabetes Tipo 2', 'Enfermedad cardíaca', 'VIH/SIDA', 'Hemofilia'];\n  const foundHighRisk = medicalHistory.conditions.filter(c => highRiskConditions.includes(c));\n  if (foundHighRisk.length > 0) {\n    riskLevel = 'high';\n    riskFactors.push(...foundHighRisk);\n  }\n}\n\nif (medicalHistory.allergies && medicalHistory.allergies.length > 0) {\n  const criticalAllergies = ['Penicilina', 'Cephalosporinas', 'Latex'];\n  const foundCritical = medicalHistory.allergies.filter(a => criticalAllergies.includes(a));\n  if (foundCritical.length > 0) {\n    riskLevel = 'critical';\n    riskFactors.push(...foundCritical);\n  }\n}\n\nif (medicalHistory.pregnancy) {\n  riskLevel = medicalHistory.pregnancy_weeks <= 12 ? 'high' : 'moderate';\n  riskFactors.push('Pregnancy');\n}\n\nreturn {\n  riskLevel,\n  riskFactors,\n  requiresApproval: riskLevel !== 'low',\n  requiresMedicalClearance: riskLevel === 'critical'\n};"
+    },
+    "generate_pdf_html": {
+      "description": "Generar HTML para convertir a PDF con Gotenberg",
+      "code": "const payload = $input.first().json;\nconst date = new Date();\nconst formattedDate = date.toLocaleDateString('es-MX');\n\nconst html = `\n<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <style>\n    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; margin: 20px; }\n    .header { text-align: center; margin-bottom: 30px; border-bottom: 2px solid #333; padding-bottom: 10px; }\n    .patient-info { margin: 20px 0; }\n    .section { margin: 25px 0; }\n    .section-title { font-weight: bold; font-size: 14px; background: #f0f0f0; padding: 8px; margin: 15px 0 10px 0; }\n    .checkbox { margin: 8px 0; }\n    .signature-area { margin-top: 40px; text-align: center; }\n    .signature-line { width: 300px; border-top: 1px solid #000; margin: 20px auto; }\n    table { width: 100%; border-collapse: collapse; margin: 10px 0; }\n    td { padding: 8px; border: 1px solid #ddd; }\n  </style>\n</head>\n<body>\n  <div class=\"header\">\n    <h1>${payload.consent.form_name}</h1>\n  </div>\n  \n  <div class=\"patient-info\">\n    <h3>DATOS DEL PACIENTE</h3>\n    <p><strong>Nombre:</strong> ${payload.patient.name}</p>\n    <p><strong>Email:</strong> ${payload.patient.email}</p>\n    <p><strong>Fecha de Emisión:</strong> ${formattedDate}</p>\n  </div>\n  \n  <div class=\"section\">\n    <div class=\"section-title\">CONSENTIMIENTO INFORMADO</div>\n    <p>He leído y comprendido la información sobre el procedimiento/evaluación propuesto y tengo la oportunidad de hacer preguntas.</p>\n  </div>\n  \n  <div class=\"section\">\n    <div class=\"section-title\">RESPUESTAS REGISTRADAS</div>\n    <table>\n      <tr><td><strong>Campo</strong></td><td><strong>Respuesta</strong></td></tr>\n      ${Object.entries(payload.responses).map(([section, fields]) => \n        Object.entries(fields).map(([key, value]) => \n          `<tr><td>${key}</td><td>${typeof value === 'boolean' ? (value ? 'Sí' : 'No') : value}</td></tr>`\n        ).join('')\n      ).join('')}\n    </table>\n  </div>\n  \n  <div class=\"signature-area\">\n    <p><strong>Consentimiento: ${payload.consent.consent_given ? 'OTORGADO' : 'RECHAZADO'}</strong></p>\n    <div class=\"signature-line\"></div>\n    <p>Firma del Paciente</p>\n    <p style=\"margin-top: 40px; font-size: 12px; color: #666;\">\n      Este documento fue generado digitalmente el ${formattedDate}\n    </p>\n  </div>\n</body>\n</html>\n`;\n\nreturn { html, filename: `consent_${payload.patient.id}_${Date.now()}.html` };"
+    }
+  },
+  "routing_logic": {
+    "description": "Lógica para enrutar diferentes consentimientos en n8n",
+    "flowchart": {
+      "entry": "Webhook recibe payload",
+      "step1": "Validar datos del paciente",
+      "step2": "Si es intake_general → almacenar en DB patients, set high_priority=false",
+      "step3": "Si es procedure → evaluar riesgo médico",
+      "step4": "Risk assessment",
+      "step4a": "Si risk=low → generar PDF, enviar a paciente, notificar dentista",
+      "step4b": "Si risk=high/critical → generar PDF + bandera de alerta, enviar al dentista para revisión manual, requerir aprobación antes de proceder",
+      "step5": "Si consent_given=false → crear registro pero no generar PDF, enviar email de oferta alternativa",
+      "step6": "Almacenar en DB consents con status=submitted|signed|rejected",
+      "step7": "Archivar en Google Drive estructura: /Dentista/[Paciente]/Consentimientos/[Tipo]_[Fecha].pdf",
+      "step8": "Fin"
+    },
+    "conditional_routes": {
+      "by_form_id": {
+        "intake_general": "almacenar y crear perfil paciente",
+        "consent_*": "generar consentimiento específico",
+        "consent_cleaning": "bajo riesgo, aprobación automática",
+        "consent_extraction": "riesgo moderado, requiere evaluación",
+        "consent_implant": "alto riesgo, requiere aprobación manual"
+      },
+      "by_risk_level": {
+        "low": "auto_approve, send_to_patient",
+        "moderate": "flag_for_review, send_to_dentist",
+        "high": "require_approval, block_until_reviewed",
+        "critical": "require_medical_clearance, block_completely"
+      },
+      "by_consent_status": {
+        "given": "generate_pdf, send_to_db, archive, notify_patient",
+        "rejected": "log_rejection, save_reason, offer_alternatives, no_pdf"
+      }
+    }
+  }
+}
