@@ -17,6 +17,9 @@
 
 <h1 align="center">Medical Consent Suite</h1>
 
+
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 <p align="center">
   Sistema de gestión y procesamiento de consentimientos informados médicos con React, PostgreSQL y webhooks de n8n.
 </p>
